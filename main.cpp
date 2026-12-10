@@ -246,7 +246,7 @@ static void drawGround(){
     glBegin(GL_TRIANGLE_FAN);glNormal3f(0,1,0);glVertex3f(0,0,0);
     for(int i=0;i<=64;i++){float a=-i*2*PI/64;glVertex3f(cosf(a),0,sinf(a));}glEnd();
     glBegin(GL_QUAD_STRIP);
-    for(int i=0;i<=64;i++){float a=i*2*PI/64;glNormal3f(cosf(a),0,sinf(a));glVertex3f(cosf(a),0,sinf(a));glVertex3f(cosf(a),-.8f,sinf(a));}
+    for(int i=0;i<=64;i++){float a=-i*2*PI/64;glNormal3f(cosf(a),0,sinf(a));glVertex3f(cosf(a),0,sinf(a));glVertex3f(cosf(a),-.8f,sinf(a));}
     glEnd();glPopMatrix();
 }
 static void drawShards(){
