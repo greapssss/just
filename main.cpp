@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 #include <algorithm>
+#include <cstdlib>
 #include <random>
 
 #pragma comment(lib,"opengl32.lib")
@@ -179,11 +180,10 @@ static void makeTextures(){
         pix[k]=(unsigned char)(v*185);pix[k+1]=(unsigned char)(v*190);pix[k+2]=(unsigned char)(v*198);
     }
     glGenTextures(1,&stoneTex);glBindTexture(GL_TEXTURE_2D,stoneTex);
-    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_REPEAT);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_REPEAT);
     glTexImage2D(GL_TEXTURE_2D,0,GL_RGB,n,n,0,GL_RGB,GL_UNSIGNED_BYTE,pix.data());
-    glGenerateMipmap(GL_TEXTURE_2D);
     const int m=64;std::vector<unsigned char> smoke(m*m*4);
     for(int y=0;y<m;y++)for(int x=0;x<m;x++){
         float dx=(x+0.5f)/m*2-1,dy=(y+0.5f)/m*2-1;
@@ -242,10 +242,9 @@ static void drawGround(){
     // Subtle circular presentation plinth.
     material(.19f,.22f,.27f,.18f);
     glPushMatrix();glTranslatef(0,-.89f,0);glScalef(1.65f,.06f,1.65f);
-    GLUquadric* q=nullptr;
     // Avoid GLU dependency: low-poly cylinder.
     glBegin(GL_TRIANGLE_FAN);glNormal3f(0,1,0);glVertex3f(0,0,0);
-    for(int i=0;i<=64;i++){float a=i*2*PI/64;glVertex3f(cosf(a),0,sinf(a));}glEnd();
+    for(int i=0;i<=64;i++){float a=-i*2*PI/64;glVertex3f(cosf(a),0,sinf(a));}glEnd();
     glBegin(GL_QUAD_STRIP);
     for(int i=0;i<=64;i++){float a=i*2*PI/64;glNormal3f(cosf(a),0,sinf(a));glVertex3f(cosf(a),0,sinf(a));glVertex3f(cosf(a),-.8f,sinf(a));}
     glEnd();glPopMatrix();
